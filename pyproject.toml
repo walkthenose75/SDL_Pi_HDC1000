@@ -16,7 +16,6 @@ keywords = ["raspberry-pi", "hdc1000", "hdc1080", "i2c", "temperature", "humidit
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Topic :: System :: Hardware :: Hardware Drivers",
@@ -24,6 +23,8 @@ classifiers = [
 
 [project.urls]
 Repository = "https://github.com/walkthenose75/SDL_Pi_HDC1000"
+Issues = "https://github.com/walkthenose75/SDL_Pi_HDC1000/issues"
+Changelog = "https://github.com/walkthenose75/SDL_Pi_HDC1000#changelog"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
