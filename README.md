@@ -125,6 +125,21 @@ This will print sensor IDs, test configuration changes, and loop printing temper
 - **v1.1** — Fixed accuracy problem, added serial/manufacturer/device ID reads
 - **v1.0** — Initial release (January 2017)
 
+## Examples
+
+See the [`examples/`](examples/) directory for runnable scripts:
+
+- **[basic_reading.py](examples/basic_reading.py)** — Read temperature and humidity in a loop
+- **[advanced_config.py](examples/advanced_config.py)** — Change resolution and toggle the heater
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and submission guidelines.
+
+## Acknowledgments
+
+Forked from [switchdoclabs/SDL_Pi_HDC1000](https://github.com/switchdoclabs/SDL_Pi_HDC1000).
+
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE) for details.
