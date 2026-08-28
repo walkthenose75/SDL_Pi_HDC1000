@@ -1,28 +1,130 @@
-Pure Python Raspberry Pi Driver for the TI HDC1000/HDC1080 Temperature and Humidity Sensor
-<BR>
-SDL_Pi_HDC1000 <BR>
-Designed for the SwitchDoc Labs HDC1000/HDC1080 Breakout Board
-<BR>
-store.switchdoc.com
+# SDL_Pi_HDC1000
 
-June 26, 2017:  Fixed Accuracy Problem
+Pure Python Raspberry Pi driver for the Texas Instruments HDC1000/HDC1080 temperature and humidity sensor.
 
-March 9, 2017:  Added Serial Number, Manufacturer ID and Device ID
+Originally designed for the SwitchDoc Labs HDC1000/HDC1080 breakout board.
 
-Initial Release:   January 2017, Version 1.0<BR>
+## Features
 
-HDC1000/HDC1080 is on default I2C address value of 0x40
+- Read temperature (°C) and relative humidity (%)
+- Configurable measurement resolution (8/11/14-bit)
+- On-chip heater control for condensation removal
+- Read manufacturer ID, device ID, and serial number
+- Battery voltage monitoring
+- Context manager support for safe resource cleanup
+- Multiple sensor instances on different I2C addresses
 
-Default resolution is 14 bit tempeature and 14 bit humidity<BR>
-Heater is default off
+## Requirements
 
-To test:
+- Raspberry Pi (any model with I2C)
+- Python 3.6+
+- I2C enabled on the Pi (`sudo raspi-config` → Interface Options → I2C → Enable)
 
-1) Add your HDC1000 to your I2C bus
+## Installation
 
-2) Install the archive 
+```bash
+git clone https://github.com/walkthenose75/SDL_Pi_HDC1000.git
+cd SDL_Pi_HDC1000
+```
 
-3) sudo python testHDC1000.py
+## Wiring
 
+Connect the HDC1000/HDC1080 breakout board to the Raspberry Pi I2C bus:
 
+| Sensor Pin | Pi Pin | Description |
+|------------|--------|-------------|
+| VCC | 3.3V (Pin 1) | Power |
+| GND | GND (Pin 6) | Ground |
+| SDA | SDA (Pin 3) | I2C Data |
+| SCL | SCL (Pin 5) | I2C Clock |
 
+Default I2C address: `0x40`
+
+## Usage
+
+### Basic reading
+
+```python
+import SDL_Pi_HDC1000
+
+sensor = SDL_Pi_HDC1000.SDL_Pi_HDC1000()
+
+print(f"Temperature: {sensor.readTemperature():.1f} °C")
+print(f"Humidity: {sensor.readHumidity():.1f} %")
+
+sensor.close()
+```
+
+### Using context manager (recommended)
+
+```python
+import SDL_Pi_HDC1000
+
+with SDL_Pi_HDC1000.SDL_Pi_HDC1000() as sensor:
+    print(f"Temperature: {sensor.readTemperature():.1f} °C")
+    print(f"Humidity: {sensor.readHumidity():.1f} %")
+```
+
+### Custom I2C address
+
+```python
+sensor = SDL_Pi_HDC1000.SDL_Pi_HDC1000(twi=1, addr=0x41)
+```
+
+### Change measurement resolution
+
+```python
+import SDL_Pi_HDC1000
+
+with SDL_Pi_HDC1000.SDL_Pi_HDC1000() as sensor:
+    # Set humidity to 8-bit (faster, less precise)
+    sensor.setHumidityResolution(SDL_Pi_HDC1000.HDC1000_CONFIG_HUMIDITY_RESOLUTION_8BIT)
+
+    # Set temperature to 11-bit
+    sensor.setTemperatureResolution(SDL_Pi_HDC1000.HDC1000_CONFIG_TEMPERATURE_RESOLUTION_11BIT)
+```
+
+### Heater control
+
+The on-chip heater can remove condensation from the sensor element:
+
+```python
+sensor.turnHeaterOn()
+# wait a few seconds
+sensor.turnHeaterOff()
+```
+
+## API Reference
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `readTemperature()` | `float` | Temperature in °C |
+| `readHumidity()` | `float` | Relative humidity in % |
+| `readConfigRegister()` | `int` | Raw 16-bit config register |
+| `turnHeaterOn()` | — | Enable on-chip heater |
+| `turnHeaterOff()` | — | Disable on-chip heater |
+| `setHumidityResolution(res)` | — | Set humidity resolution (8/11/14-bit) |
+| `setTemperatureResolution(res)` | — | Set temperature resolution (11/14-bit) |
+| `readBatteryStatus()` | `bool` | `True` if battery > 2.8V |
+| `readManufacturerID()` | `int` | Manufacturer ID (0x5449 = TI) |
+| `readDeviceID()` | `int` | Device ID (0x1000 = HDC1000) |
+| `readSerialNumber()` | `int` | Unique 48-bit serial number |
+| `close()` | — | Close I2C file handles |
+
+## Running the test script
+
+```bash
+python3 testHDC1000.py
+```
+
+This will print sensor IDs, test configuration changes, and loop printing temperature/humidity every 3 seconds.
+
+## Changelog
+
+- **v2.0** — Full refactor: bug fixes (battery status, serial number, global state, addr param), added context manager, error handling, docstrings, consistent style
+- **v1.1** — Fixed accuracy problem, added serial/manufacturer/device ID reads
+- **v1.0** — Initial release (January 2017)
+
+## License
+
+MIT
