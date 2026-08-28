@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SDL-Pi-HDC1000"
+version = "2.0.0"
+description = "Pure Python Raspberry Pi driver for the TI HDC1000/HDC1080 temperature and humidity sensor"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.6"
+authors = [
+    { name = "SwitchDoc Labs" },
+]
+keywords = ["raspberry-pi", "hdc1000", "hdc1080", "i2c", "temperature", "humidity", "sensor"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+]
+
+[project.urls]
+Repository = "https://github.com/walkthenose75/SDL_Pi_HDC1000"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
