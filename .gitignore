@@ -1,9 +1,27 @@
+# Python
+__pycache__/
 *.pyc
-tx*
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
 .*.swp
-*.xml
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
 *.temp
 *.test
 nohup.out
-.*DS_Store
 conflocal.py
